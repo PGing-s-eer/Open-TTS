@@ -1,0 +1,37 @@
+# ---------------------------------------------------------------- Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---------------------------------------------------------------- runtime
+*.log
+# réglages locaux — voir app/config.example.json
+app/config.json
+
+# ---------------------------------------------------------------- voix (PERSONNEL)
+# Ne jamais publier d'enregistrement de voix ni de sortie clonée.
+voices/*
+!voices/.gitkeep
+!voices/README.md
+app/*.wav
+bakeoff/samples/original_voix.wav
+bakeoff/samples/clone_*.wav
+bakeoff/samples/*_normalized.wav
+bakeoff/samples/pocket_*.wav
+bakeoff/clone.html
+
+# ---------------------------------------------------------------- sorties de test
+tests/out_*.wav
+
+# ---------------------------------------------------------------- doc locale
+README.local.md
+
+# ---------------------------------------------------------------- OS / éditeurs
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/

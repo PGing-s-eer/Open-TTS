@@ -1,0 +1,16 @@
+{
+  "model": "kyutai-tts-1.6b-en_fr",
+  "voice": "unmute-prod-website/fabieng-enhanced-v2.wav",
+  "import_s": 1.22,
+  "cuda_available": true,
+  "load_s": 3.68,
+  "vram_after_load_mb": 0,
+  "sr": 24000,
+  "first_chunk_s": 1.63,
+  "synth_s": 14.27,
+  "audio_s": 32.0,
+  "rtf": 0.446,
+  "vram_peak_mb": 0,
+  "vram_torch_alloc_mb": 4153,
+  "vram_torch_reserved_mb": 4192
+}

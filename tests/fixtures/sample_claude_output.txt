@@ -1,0 +1,17 @@
+## Résumé des changements
+
+J'ai refactorisé le module `auth.py` pour utiliser un cache **Redis** partagé :
+
+- Le endpoint `/api/users` utilise maintenant un TTL de 300 secondes.
+- Ajout d'un fallback vers PostgreSQL avec un retry exponentiel
+- Les WebSockets se reconnectent après un timeout
+
+```python
+def get_user(user_id):
+    return cache.get_or_fetch(user_id)
+```
+
+Les tests passent avec pytest. 🎉 Attention, le rate limiting reste fixé
+à cent requêtes par minute dans config.yaml. Ensuite, il
+faudra surveiller la consommation mémoire du worker. Voir
+https://example.com/docs pour les détails.

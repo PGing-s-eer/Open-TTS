@@ -1,0 +1,16 @@
+{
+  "model": "kyutai-tts-1.6b-en_fr",
+  "voice": "unmute-prod-website/developpeuse-3.wav",
+  "import_s": 1.2,
+  "cuda_available": true,
+  "load_s": 3.67,
+  "vram_after_load_mb": 0,
+  "sr": 24000,
+  "first_chunk_s": 0.92,
+  "synth_s": 11.96,
+  "audio_s": 27.44,
+  "rtf": 0.436,
+  "vram_peak_mb": 0,
+  "vram_torch_alloc_mb": 4153,
+  "vram_torch_reserved_mb": 4192
+}

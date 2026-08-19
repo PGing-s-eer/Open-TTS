@@ -1,0 +1,18 @@
+{
+  "model": "chatterbox-multilingual",
+  "language_id": "fr",
+  "import_s": 4.95,
+  "cuda_available": true,
+  "torch": "2.11.0+cu128",
+  "load_s": 9.91,
+  "vram_after_load_mb": 0,
+  "n_chunks": 2,
+  "sr": 24000,
+  "first_chunk_s": 18.06,
+  "synth_s": 25.3,
+  "audio_s": 25.08,
+  "rtf": 1.009,
+  "vram_peak_mb": 0,
+  "vram_torch_alloc_mb": 3516,
+  "vram_torch_reserved_mb": 3834
+}

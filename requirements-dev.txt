@@ -1,0 +1,2 @@
+# Fast, model-free tests (text cleaner). Run: pytest -q
+pytest==8.4.2

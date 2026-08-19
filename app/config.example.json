@@ -1,0 +1,20 @@
+{
+  "engine": "kyutai",
+  "hotkey": "ctrl+alt+j",
+  "hotkey_suppress": false,
+  "overlay": true,
+  "overlay_position": "bottom-right",
+  "overlay_scale": 1.0,
+  "kyutai_voice": "unmute-prod-website/developpeuse-3.wav",
+  "kyutai_cfg": 2.0,
+  "kyutai_temp": 0.6,
+  "kokoro_voice_fr": "ff_siwis",
+  "kokoro_voice_en": "af_heart",
+  "pocket_voice": "my_voice.wav",
+  "pocket_language": "french_24l",
+  "speed": 1.0,
+  "port": 48952,
+  "sounds": true,
+  "auto_quit_minutes": 15,
+  "auto_quit_warn_minutes": 3
+}

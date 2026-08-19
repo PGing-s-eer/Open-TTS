@@ -1,0 +1,14 @@
+{
+  "chatterbox_fr.wav": {
+    "wer_vs_source": 0.207,
+    "duration_s": 25.1
+  },
+  "kokoro_fr.wav": {
+    "wer_vs_source": 0.171,
+    "duration_s": 31.2
+  },
+  "kyutai_fr_dev3.wav": {
+    "wer_vs_source": 0.183,
+    "duration_s": 27.4
+  }
+}

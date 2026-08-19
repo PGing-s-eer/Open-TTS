@@ -1,0 +1,6 @@
+# Normalise les fins de ligne : LF dans le dépôt, natif dans la copie de travail.
+* text=auto
+
+*.ps1 text eol=crlf
+*.wav binary
+*.ico binary

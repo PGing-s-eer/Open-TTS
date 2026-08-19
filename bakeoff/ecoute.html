@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Open-TTS — écoute du comparatif</title>
+<style>
+  body { font-family: "Segoe UI", sans-serif; max-width: 860px; margin: 2rem auto;
+         padding: 0 1rem; background: #12141a; color: #e8eaf0; }
+  h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+  .card { background: #1c2029; border-radius: 12px; padding: 1rem 1.2rem; margin: 1rem 0; }
+  .badge { display: inline-block; background: #2ea043; color: white; border-radius: 6px;
+           padding: 0.1rem 0.5rem; font-size: 0.8rem; margin-left: 0.5rem; }
+  .meta { color: #9aa3b5; font-size: 0.85rem; margin: 0.3rem 0 0.6rem; }
+  audio { width: 100%; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { border: 1px solid #333a48; padding: 0.4rem 0.6rem; text-align: left; }
+  th { background: #232836; }
+  .src { background: #232836; border-radius: 8px; padding: 0.8rem; font-size: 0.9rem;
+         color: #c8cede; }
+</style>
+</head>
+<body>
+<h1>Open-TTS — le duel des 3 moteurs, à l'oreille</h1>
+<p>Même texte technique français + termes anglais pour les trois. Écoute et
+   juge : naturel du ton, prononciation de « endpoint », « PostgreSQL »,
+   « config.yaml », « rate limiting ».</p>
+
+<div class="src"><strong>Texte lu :</strong> « J'ai corrigé le bug dans le module
+d'authentification. Le endpoint /api/users renvoyait un timeout quand le cache
+Redis était vide. J'ai ajouté un fallback qui interroge directement la base
+PostgreSQL, avec un retry exponentiel de trois tentatives. Les tests unitaires
+passent avec pytest : quarante-deux tests, zéro échec. Attention toutefois, le
+rate limiting reste fixé à cent requêtes par minute dans le fichier config.yaml,
+et le frontend utilise encore localStorage comme fallback quand le WebSocket
+est déconnecté. »</div>
+
+<h2>1. Kyutai TTS 1.6B — voix « développeuse » <span class="badge">choix retenu (défaut)</span></h2>
+<div class="card">
+  <div class="meta">Prêt en ~5 s · premier son 0,9 s · vitesse 2,3× temps réel · 4,2 Go VRAM ·
+  seul modèle nativement bilingue FR+EN : « endpoint » et « PostgreSQL » prononcés en vrai anglais</div>
+  <audio controls src="samples/kyutai_fr_dev3.wav"></audio>
+</div>
+
+<h2>1 bis. Kyutai — voix masculine « Fabien »</h2>
+<div class="card">
+  <div class="meta">Même moteur, autre voix — pour changer, mets
+  <code>"unmute-prod-website/fabieng-enhanced-v2.wav"</code> dans app\config.json</div>
+  <audio controls src="samples/kyutai_fr_fabieng.wav"></audio>
+</div>
+
+<h2>2. Kokoro-82M — voix ff_siwis</h2>
+<div class="card">
+  <div class="meta">Prêt en ~5 s · 20× temps réel · seulement 1,3 Go VRAM · mais les termes
+  anglais sont francisés (« handpoint », « post-rescuelle ») — dispo en un changement de config</div>
+  <audio controls src="samples/kokoro_fr.wav"></audio>
+</div>
+
+<h2>3. Chatterbox Multilingual — écarté</h2>
+<div class="card">
+  <div class="meta">15 s de chargement · 18 s avant le premier son · à peine 1× temps réel
+  sur la 5060 Ti · erreurs de lecture (« bug » lu « bot ») — trop lent pour l'usage visé</div>
+  <audio controls src="samples/chatterbox_fr.wav"></audio>
+</div>
+
+<h2>Mesures</h2>
+<table>
+<tr><th>Modèle</th><th>Prêt en</th><th>Premier son</th><th>Vitesse</th><th>VRAM</th><th>Erreurs mots (STT)</th></tr>
+<tr><td><strong>Kyutai 1.6B</strong></td><td>~5 s</td><td>0,9 s</td><td>2,3× temps réel</td><td>4,2 Go</td><td>18 %</td></tr>
+<tr><td>Kokoro-82M</td><td>~5 s</td><td>1,3 s</td><td>20× temps réel</td><td>1,3 Go</td><td>17 %</td></tr>
+<tr><td>Chatterbox</td><td>~15 s</td><td>18 s</td><td>1,0× temps réel</td><td>3,8 Go</td><td>21 %</td></tr>
+</table>
+<p class="meta">« Erreurs mots » : transcription de l'audio par Whisper large-v3-turbo puis
+comparaison au texte source — mesure grossière d'intelligibilité, le chiffre inclut les
+erreurs de Whisper lui-même. Les transcriptions complètes sont dans
+<code>samples\*_transcript.txt</code>.</p>
+</body>
+</html>
